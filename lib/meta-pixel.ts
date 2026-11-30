@@ -85,6 +85,12 @@ export function trackMetaPageView() {
   window.fbq?.("trackSingle", META_PIXEL_ID, "PageView");
 }
 
+// Clic en un botón de WhatsApp: evento estándar Contact de Meta.
+export function trackMetaContact() {
+  if (!initializeMetaPixel()) return;
+  window.fbq?.("trackSingle", META_PIXEL_ID, "Contact");
+}
+
 const GA_CART_EVENTS = { ViewCart: "view_cart", AddToCart: "add_to_cart", InitiateCheckout: "begin_checkout" } as const;
 
 export function trackMetaEvent(eventName: MetaBrowserEventName, data: MetaCartEventData) {

@@ -17,6 +17,7 @@ import { createSearchMatcher, searchProducts } from "../lib/search-synonyms";
 import { comparePopularity, loadPopularity, type PopularityMap } from "../lib/popularity";
 import { productDisplayPrice } from "../lib/product-price";
 import { createWhatsappUrl } from "../lib/whatsapp";
+import { trackWhatsappClick } from "../lib/whatsapp-tracking";
 
 type Category = { id: string; name: string; slug: string };
 type CategoryFeatureBanner = { categoryId: string; imageUrl: string; mobileImageUrl?: string };
@@ -662,6 +663,7 @@ export default function Home() {
               <a
                 className="button secondary"
                 href={createWhatsappUrl(whatsappNumber)}
+                onClick={() => trackWhatsappClick("portada")}
                 target="_blank"
                 rel="noreferrer"
               >
