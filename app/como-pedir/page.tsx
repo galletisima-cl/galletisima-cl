@@ -6,6 +6,7 @@ import ProductBenefitsFaq from "../../components/ProductBenefitsFaq";
 import PublicHeader from "../../components/PublicHeader";
 import { createClient } from "../../lib/supabase/client";
 import { createWhatsappUrl } from "../../lib/whatsapp";
+import { trackWhatsappClick } from "../../lib/whatsapp-tracking";
 
 const SIZES = [
   { size: "6 cm", price: "$1.600" },
@@ -68,7 +69,7 @@ export default function HowToOrderPage() {
           {SIZES.map((item) => <li key={item.size}><span>{item.size}</span><small>{item.price}</small></li>)}
         </ul>
 
-        <a className="button primary howto-cta" href={whatsappUrl} target="_blank" rel="noreferrer">Enviar mi idea por WhatsApp <span>→</span></a>
+        <a className="button primary howto-cta" href={whatsappUrl} onClick={() => trackWhatsappClick("como-pedir")} target="_blank" rel="noreferrer">Enviar mi idea por WhatsApp <span>→</span></a>
 
         <div className="howto-assurances">
           <span><PencilIcon />Modelado 3D sin costo</span>

@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { trackGaPageView, trackGaSearch } from "../lib/analytics";
+import { captureAttribution } from "../lib/attribution";
 import { trackSearch } from "../lib/popularity";
 
 export default function GoogleAnalytics() {
@@ -15,6 +16,7 @@ export default function GoogleAnalytics() {
   useEffect(() => {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
+    captureAttribution();
     trackGaPageView();
   }, [pathname]);
 

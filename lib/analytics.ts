@@ -103,6 +103,13 @@ export function trackGaSelectPromotion(id: string, name: string) {
   window.gtag?.("event", "select_promotion", { promotion_id: id, promotion_name: name, creative_slot: "portada" });
 }
 
+// Clic en un botón de WhatsApp. `link_location` indica cuál (flotante, pie, portada,
+// carrito, contacto, como-pedir) y `page_path` en qué página estaba la persona.
+export function trackGaWhatsappClick(location: string, path: string) {
+  if (!initializeGa()) return;
+  window.gtag?.("event", "whatsapp_click", { link_location: location, page_path: path });
+}
+
 // Lo que escriben las personas en los buscadores del sitio. `source` indica cuál:
 // "encabezado", "catalogo" o "categoria".
 export function trackGaSearch(term: string, source: string) {

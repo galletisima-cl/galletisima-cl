@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { calculateCheckoutTotal, checkoutPricing } from "../../../../lib/checkout";
 import { getWebpayReturnUrl, getWebpayTransaction } from "../../../../lib/webpay";
 import { createPendingOrder, getNextOrderNumber, type Buyer } from "../../../../lib/orders";
+import { sanitizeAttribution } from "../../../../lib/attribution";
 
 export const runtime = "nodejs";
 
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
       getWebpayReturnUrl(request.url),
     );
 
-    await createPendingOrder({ buyOrder, sessionId, token: response.token, subtotal, shipping, shippingOption, total, buyer, lines, discountAmount, shippingDiscount, appliedDiscounts });
+    await createPendingOrder({ buyOrder, sessionId, token: response.token, subtotal, shipping, shippingOption, total, buyer, lines, discountAmount, shippingDiscount, appliedDiscounts, attribution: sanitizeAttribution(body?.attribution) });
 
     return NextResponse.json({ url: response.url, token: response.token });
   } catch (error) {

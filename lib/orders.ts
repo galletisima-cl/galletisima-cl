@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { CheckoutLine } from "./checkout";
 import type { AppliedDiscount } from "./discounts";
+import type { Attribution } from "./attribution";
 
 export type Buyer = { name: string; email: string; phone: string; communeId: string; address: string; addressExtra: string };
 
@@ -49,9 +50,10 @@ export async function createPendingOrder(input: {
   discountAmount: number;
   shippingDiscount: number;
   appliedDiscounts: AppliedDiscount[];
+  attribution?: Attribution | null;
 }) {
   const supabase = adminSupabase();
-  const { data: order, error } = await supabase.from("orders").insert({
+  const row: Record<string, unknown> = {
     status: "pending",
     subtotal: input.subtotal,
     shipping: input.shipping,
@@ -76,11 +78,16 @@ export async function createPendingOrder(input: {
     public_order_number: input.buyOrder,
     session_id: input.sessionId,
     webpay_token: input.token,
-  }).select("id").single();
+  };
+  let { data: order, error } = await supabase.from("orders")
+    .insert(input.attribution ? { ...row, attribution: input.attribution } : row).select("id").single();
+  // Si la base aún no tiene la columna del origen, el pedido se guarda igual sin ella.
+  if (error && input.attribution) ({ data: order, error } = await supabase.from("orders").insert(row).select("id").single());
   if (error || !order) throw new Error("No pudimos registrar el pedido antes del pago.");
+  const orderId = order.id as string;
 
   const { error: itemsError } = await supabase.from("order_items").insert(input.lines.map((line) => ({
-    order_id: order.id,
+    order_id: orderId,
     product_id: line.productId,
     name: line.name,
     size: line.size,
@@ -88,10 +95,10 @@ export async function createPendingOrder(input: {
     unit_price: line.unitPrice,
   })));
   if (itemsError) {
-    await supabase.from("orders").delete().eq("id", order.id);
+    await supabase.from("orders").delete().eq("id", orderId);
     throw new Error("No pudimos registrar los productos del pedido.");
   }
-  return order.id as string;
+  return orderId;
 }
 
 export async function getNextOrderNumber() {
