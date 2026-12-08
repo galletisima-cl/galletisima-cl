@@ -9,12 +9,11 @@ import { getWebpayEnvironment, getWebpayTransaction } from "../../../../lib/webp
  *   POST {op:"crear", buyOrder:"CS-…", sessionId, amount, returnUrl} → {url, token}
  *   POST {op:"confirmar", token}                                     → resultado del pago (commit)
  *
- * Candados: la orden debe partir con "CS-", el monto debe ser uno de los precios de ConSignificado
- * y Webpay solo puede devolver a quien pagó a consignificado.cl.
+ * Candados: la orden debe partir con "CS-" y Webpay solo puede devolver a quien pagó a consignificado.cl.
+ * El monto es libre (marcha blanca: los precios van cambiando); solo se exige un entero positivo en pesos.
  */
 export const runtime = "nodejs";
 
-const MONTOS = new Set([4990, 24990]);
 const RETORNOS = new Set(["https://consignificado.cl/api/pago", "https://www.consignificado.cl/api/pago"]);
 const ORDEN = /^CS-[A-Z0-9]{4,23}$/; // Webpay acepta hasta 26 caracteres
 const SESION = /^[a-z0-9-]{4,61}$/;
@@ -37,7 +36,7 @@ export async function POST(request: Request) {
     const returnUrl = String(body.returnUrl || "");
     if (!ORDEN.test(buyOrder)) return error("Orden no válida");
     if (!SESION.test(sessionId)) return error("Sesión no válida");
-    if (!MONTOS.has(amount)) return error("Monto no permitido");
+    if (!Number.isSafeInteger(amount) || amount <= 0) return error("Monto no válido");
     if (!RETORNOS.has(returnUrl)) return error("Dirección de retorno no permitida");
     try {
       const r = await tx.create(buyOrder, sessionId, amount, returnUrl);
