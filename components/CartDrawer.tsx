@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CART_UPDATED_EVENT, CartItem, cartUnitPrice, clearCart, readCartItems, removeCartItem, setManguitoForAll, updateCartQuantity } from "../lib/cart";
+import { CART_UPDATED_EVENT, CartItem, cartUnitPrice, clearCart, readCartItems, refreshCartPrices, removeCartItem, setManguitoForAll, updateCartQuantity } from "../lib/cart";
 import { MANGUITO_PRICE, allowsManguito } from "../lib/manguito";
 import { trackMetaEvent } from "../lib/meta-pixel";
 import { createClient } from "../lib/supabase/client";
@@ -33,6 +33,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
   useEffect(() => {
     if (!open) return;
     const openSync = window.setTimeout(() => setItems(readCartItems()), 0);
+    refreshCartPrices().catch(() => undefined);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const escape = (event: KeyboardEvent) => event.key === "Escape" && onClose();

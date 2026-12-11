@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CART_UPDATED_EVENT, CartItem, cartUnitPrice, readCartItems } from "../lib/cart";
+import { CART_UPDATED_EVENT, CartItem, cartUnitPrice, readCartItems, refreshCartPrices } from "../lib/cart";
 import { MANGUITO_PRICE } from "../lib/manguito";
 import { trackMetaEvent } from "../lib/meta-pixel";
 import { CheckoutForm } from "./WebpayButton";
@@ -21,6 +21,7 @@ export default function CheckoutPage({ isIntegration }: { isIntegration: boolean
   useEffect(() => {
     const sync = () => { setItems(readCartItems()); setReady(true); };
     sync();
+    refreshCartPrices().catch(() => undefined);
     window.addEventListener(CART_UPDATED_EVENT, sync);
     window.addEventListener("storage", sync);
     return () => { window.removeEventListener(CART_UPDATED_EVENT, sync); window.removeEventListener("storage", sync); };

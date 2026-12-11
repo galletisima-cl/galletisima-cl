@@ -1,4 +1,6 @@
+import { applyCurrentPrices } from "./cart-prices";
 import { MANGUITO_PRICE, allowsManguito } from "./manguito";
+import { createClient } from "./supabase/client";
 
 export const CART_STORAGE_KEY = "galletisima_cart";
 export const CART_UPDATED_EVENT = "galletisima-cart-updated";
@@ -14,7 +16,7 @@ export type CartItem = {
   manguito?: boolean;
 };
 
-// Precio de una unidad: base + $200 si lleva manguito.
+// Precio de una unidad: base + manguito si lo lleva.
 export function cartUnitPrice(item: Pick<CartItem, "price" | "manguito">) {
   return item.price + (item.manguito ? MANGUITO_PRICE : 0);
 }
@@ -46,7 +48,7 @@ function saveCart(items: CartItem[]) {
 export function addCartItem(item: CartItem) {
   const items = readCartItems();
   const existing = items.find((candidate) => sameLine(candidate, item));
-  if (existing) existing.quantity += item.quantity;
+  if (existing) { existing.quantity += item.quantity; existing.price = item.price; }
   else items.push({ ...item, quantity: Math.max(1, item.quantity) });
   return saveCart(items);
 }
@@ -73,3 +75,22 @@ export function setManguitoForAll(enabled: boolean) {
 }
 
 export function clearCart() { return saveCart([]); }
+
+// Recarga desde la base los precios de lo que hay en el carrito, para que un carrito armado
+// antes de un cambio de precios no siga mostrando (ni mandando por WhatsApp) el precio antiguo.
+export async function refreshCartPrices() {
+  const items = readCartItems();
+  if (!items.length) return items;
+  const productIds = [...new Set(items.map((item) => item.productId))];
+  const supabase = createClient();
+  const [{ data: products, error: productsError }, { data: setting, error: settingError }] = await Promise.all([
+    supabase.from("products").select("id,price").in("id", productIds).eq("active", true),
+    supabase.from("site_settings").select("value").eq("key", "product_size_prices").maybeSingle(),
+  ]);
+  if (productsError || settingError || !products) return items;
+  let sizePrices: Record<string, Record<string, number>> = {};
+  try { sizePrices = JSON.parse(setting?.value || "{}"); } catch { sizePrices = {}; }
+  // Se vuelve a leer el carrito por si cambió mientras se consultaban los precios.
+  const { items: updated, changed } = applyCurrentPrices(readCartItems(), products, sizePrices);
+  return changed ? saveCart(updated) : updated;
+}
