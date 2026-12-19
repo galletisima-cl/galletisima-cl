@@ -2565,7 +2565,7 @@ form button {
   background: #ef4a86;
   border-color: #ef4a86;
 }
-/* Botones de temporada del menú: Calendarios de Adviento (rojo), Navidad (verde) y Snoopy (amarillo). */
+/* Botones de temporada del menú: tonos rojo ("navidad"), verde, amarillo ("snoopy") y celeste. */
 .desktop-nav .nav-tone-navidad {
   background: #d4142f;
   border: 2px solid #d4142f;
@@ -2595,6 +2595,17 @@ form button {
 .desktop-nav .nav-tone-snoopy:focus-visible {
   background: #f2b705;
   color: #2b2118;
+}
+.desktop-nav .nav-tone-celeste {
+  background: #5bc0eb;
+  border: 2px solid #5bc0eb;
+  color: #0b2e45;
+}
+.desktop-nav .nav-tone-celeste:hover,
+.desktop-nav .nav-tone-celeste:focus-visible {
+  background: #36a9dc;
+  border-color: #36a9dc;
+  color: #0b2e45;
 }
 .desktop-nav a.nav-custom {
   background: #fff;
@@ -2880,7 +2891,8 @@ form button {
   }
   .drawer-tone-navidad,
   .drawer-tone-verde,
-  .drawer-tone-snoopy {
+  .drawer-tone-snoopy,
+  .drawer-tone-celeste {
     margin-top: 10px;
     padding: 0 15px;
     border-radius: 11px;
@@ -2908,6 +2920,14 @@ form button {
   }
   .drawer-tone-snoopy span {
     color: #2b2118;
+  }
+  .drawer-tone-celeste {
+    border: 2px solid #5bc0eb;
+    background: #5bc0eb;
+    color: #0b2e45;
+  }
+  .drawer-tone-celeste span {
+    color: #0b2e45;
   }
   .drawer-custom {
     margin-bottom: 6px;
