@@ -13,41 +13,41 @@ export type HeroReel = {
   productSlugs: string[];
   /** A dónde lleva el clic. */
   href: string;
-  /** Color de la lámina: "navidad" (rojo y verde), "jengibre" o "snoopy" (amarillo). */
-  tone: "navidad" | "jengibre" | "snoopy";
+  /** Color de la lámina: "navidad" (rojo y verde), "jengibre", "snoopy" (amarillo), "personajes" o "animalitos". */
+  tone: "navidad" | "jengibre" | "snoopy" | "personajes" | "animalitos";
   cta: string;
 };
 
 export const HERO_REELS: HeroReel[] = [
   {
-    id: "adviento",
-    title: "Calendarios de Adviento",
-    badge: "🚚 Envío gratis",
-    note: "Pídelo antes del 20 de noviembre",
-    productSlugs: ["calendario-de-adviento-1", "calendario-de-adviento-2"],
-    href: "/categoria/calendarios-de-adviento",
-    tone: "navidad",
+    id: "snoopy",
+    title: "Snoopy todo el año",
+    badge: "💛 Lo más visto",
+    note: "Chill, Baby Snoopy, Dino y más",
+    productSlugs: ["snoopy-chill", "conoce-a-baby-snoopy", "snoopy-dino", "snoopy-tiburon"],
+    href: "/categoria/todo-snoopy",
+    tone: "snoopy",
     cta: "Haz clic y elige el tuyo",
   },
   {
-    id: "jengibre",
-    title: "Casitas de Jengibre",
-    badge: "🏠 2 sets",
-    note: "Arma tu casita de galleta",
-    productSlugs: ["set-casita-jengibre", "set-solo-cutter-casa-jengibre"],
-    href: "/categoria/casitas-de-jengibre",
-    tone: "jengibre",
-    cta: "Haz clic y ármala",
+    id: "cumpleanos",
+    title: "Cumpleaños con sus personajes",
+    badge: "🎂 Para la fiesta",
+    note: "Stitch, Bluey, Pikachu, Minnie y más",
+    productSlugs: ["stitch-cabezon", "bluey-2", "pikachu-2", "cookie-minnie"],
+    href: "/categoria/todo-ninos",
+    tone: "personajes",
+    cta: "Haz clic y arma la fiesta",
   },
   {
-    id: "snoopy",
-    title: "Casita de Snoopy",
-    badge: "✨ Nuevo",
-    note: "La casita roja más tierna",
-    productSlugs: ["set-casita-de-snoopy"],
-    href: "/producto/set-casita-de-snoopy",
-    tone: "snoopy",
-    cta: "Haz clic y descúbrela",
+    id: "animalitos",
+    title: "Para los regalones",
+    badge: "🐾 Mascotas",
+    note: "Huellitas, perritos y gatitos",
+    productSlugs: ["huella-cachorro", "max-el-perro", "gatito-baby", "escurrigato"],
+    href: "/categoria/todo-animalitos",
+    tone: "animalitos",
+    cta: "Haz clic y descúbrelos",
   },
 ];
 
