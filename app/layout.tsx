@@ -12,6 +12,7 @@ import PublicFooter from "../components/PublicFooter";
 import MetaPixel from "../components/MetaPixel";
 import GoogleAnalytics from "../components/GoogleAnalytics";
 import { ScrollReveal } from "../components/Reveal";
+import { SITE_NAME, SITE_URL, jsonLd, organizationStructuredData } from "../lib/seo";
 
 const fredoka = Fredoka({ subsets: ["latin", "latin-ext"], weight: "variable", variable: "--font-title", display: "swap" });
 const nunito = Nunito({ subsets: ["latin", "latin-ext"], weight: "variable", variable: "--font-body", display: "swap" });
@@ -43,8 +44,10 @@ async function getInitialHeroImages() {
 }
 
 export const metadata: Metadata = {
-  title: "Galletísima | Moldes que convierten ideas en galletas increíbles",
-  description: "Moldes únicos y personalizados para crear galletas inolvidables. Envíos a todo Chile.",
+  metadataBase: new URL(SITE_URL),
+  title: "Galletísima | Cortadores de galletas impresos en 3D en Chile",
+  description: "Cortadores y moldes de galletas impresos en 3D en Chile: Navidad, personajes, baby shower y diseños personalizados sin costo extra. Envíos a todo Chile.",
+  openGraph: { siteName: SITE_NAME, locale: "es_CL", type: "website", images: [{ url: "/galletisima-logo.png" }] },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
 };
 
@@ -54,5 +57,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     "--initial-hero-desktop": heroImages.desktop ? `url(${heroImages.desktop})` : "none",
     "--initial-hero-mobile": heroImages.mobile ? `url(${heroImages.mobile})` : "none",
   } as React.CSSProperties;
-  return <html lang="es"><body className={`${nunito.variable} ${fredoka.variable}`} style={initialHeroStyles}><ScrollReveal />{children}<PublicFooter /><Suspense fallback={null}><MetaPixel /></Suspense><Suspense fallback={null}><GoogleAnalytics /></Suspense></body></html>;
+  return <html lang="es"><body className={`${nunito.variable} ${fredoka.variable}`} style={initialHeroStyles}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationStructuredData()) }} /><ScrollReveal />{children}<PublicFooter /><Suspense fallback={null}><MetaPixel /></Suspense><Suspense fallback={null}><GoogleAnalytics /></Suspense></body></html>;
 }
