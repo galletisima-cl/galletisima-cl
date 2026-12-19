@@ -13,25 +13,25 @@ export type HeroReel = {
   productSlugs: string[];
   /** A dónde lleva el clic. */
   href: string;
-  /** Color de la lámina: "navidad" (rojo y verde), "jengibre", "snoopy" (amarillo), "personajes" o "animalitos". */
-  tone: "navidad" | "jengibre" | "snoopy" | "personajes" | "animalitos";
+  /** Color de la lámina: "navidad" (rojo y verde), "jengibre", "snoopy" (amarillo), "personajes" o "sanvalentin". */
+  tone: "navidad" | "jengibre" | "snoopy" | "personajes" | "sanvalentin";
   cta: string;
 };
 
 export const HERO_REELS: HeroReel[] = [
   {
-    id: "snoopy",
-    title: "Snoopy todo el año",
-    badge: "💛 Lo más visto",
-    note: "Chill, Baby Snoopy, Dino y más",
-    productSlugs: ["snoopy-chill", "conoce-a-baby-snoopy", "snoopy-dino", "snoopy-tiburon"],
-    href: "/categoria/todo-snoopy",
-    tone: "snoopy",
-    cta: "Haz clic y elige el tuyo",
+    id: "san-valentin",
+    title: "San Valentín",
+    badge: "💘 14 de febrero",
+    note: "Corazones, besos y más",
+    productSlugs: ["besos-dulces", "corazon-candado", "cerezas-in-love", "love-ticket"],
+    href: "/categoria/todo-san-valentin",
+    tone: "sanvalentin",
+    cta: "Haz clic y enamórate",
   },
   {
     id: "cumpleanos",
-    title: "Cumpleaños con sus personajes",
+    title: "Cumpleaños",
     badge: "🎂 Para la fiesta",
     note: "Stitch, Bluey, Pikachu, Minnie y más",
     productSlugs: ["stitch-cabezon", "bluey-2", "pikachu-2", "cookie-minnie"],
@@ -40,14 +40,14 @@ export const HERO_REELS: HeroReel[] = [
     cta: "Haz clic y arma la fiesta",
   },
   {
-    id: "animalitos",
-    title: "Para los regalones",
-    badge: "🐾 Mascotas",
-    note: "Huellitas, perritos y gatitos",
-    productSlugs: ["huella-cachorro", "max-el-perro", "gatito-baby", "escurrigato"],
-    href: "/categoria/todo-animalitos",
-    tone: "animalitos",
-    cta: "Haz clic y descúbrelos",
+    id: "snoopy",
+    title: "Casita de Snoopy",
+    badge: "✨ Nuevo",
+    note: "La casita roja más tierna",
+    productSlugs: ["set-casita-de-snoopy"],
+    href: "/producto/set-casita-de-snoopy",
+    tone: "snoopy",
+    cta: "Haz clic y descúbrela",
   },
 ];
 
