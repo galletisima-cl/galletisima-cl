@@ -367,7 +367,7 @@ export default function ClientasFelices({
           onClick={(event) => openAt(index, event.currentTarget)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={resena.poster} alt="" width={576} height={1024} loading="lazy" decoding="async" />
+          <img src={resena.poster} alt={resena.titulo ? `Reseña de clienta: ${resena.titulo}` : ""} width={576} height={1024} loading="lazy" decoding="async" />
           <span className="cf-play" aria-hidden="true">
             ▶
           </span>
