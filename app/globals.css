@@ -6019,3 +6019,74 @@ form button {
     transition: none !important;
   }
 }
+
+/* Aviso de pausa de verano (al entrar y antes de pagar) */
+html:has(dialog.aviso-vacaciones[open]) {
+  overflow: hidden;
+}
+
+.aviso-vacaciones {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px 24px 24px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 24px 60px rgb(38 35 40 / 28%);
+}
+
+.aviso-vacaciones::backdrop {
+  background: rgb(38 35 40 / 55%);
+}
+
+.aviso-vacaciones-icono {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.aviso-vacaciones h2 {
+  margin: 10px 0 12px;
+  font-family: var(--font-title), sans-serif;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.aviso-vacaciones p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.aviso-vacaciones-acciones {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.aviso-vacaciones-acciones button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.aviso-vacaciones-principal {
+  background: var(--pink-dark);
+  color: #fff;
+}
+
+.aviso-vacaciones-secundario {
+  background: transparent;
+  color: var(--ink);
+}
+
+.aviso-vacaciones-acciones button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}

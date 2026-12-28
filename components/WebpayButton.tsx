@@ -6,10 +6,14 @@ import { CartItem } from "../lib/cart";
 import type { CheckoutQuote } from "./useCheckoutQuote";
 import CheckoutCoupon from "./CheckoutCoupon";
 import { readAttribution } from "../lib/attribution";
+import { debeMostrarAviso, marcarAvisoVisto } from "../lib/aviso-vacaciones";
+import { AvisoVacacionesDialog } from "./AvisoVacaciones";
 
 export default function WebpayButton({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter();
-  return <button className="webpay-button" type="button" onClick={() => { onNavigate?.(); router.push("/checkout"); }}><PaymentShield /><span className="webpay-button-copy"><strong>Pagar con Webpay</strong><small>Débito, crédito y prepago</small></span><span className="webpay-button-arrow" aria-hidden="true">→</span></button>;
+  const [aviso, setAviso] = useState(false);
+  const goToCheckout = () => { onNavigate?.(); router.push("/checkout"); };
+  return <><button className="webpay-button" type="button" onClick={() => { if (debeMostrarAviso()) setAviso(true); else goToCheckout(); }}><PaymentShield /><span className="webpay-button-copy"><strong>Pagar con Webpay</strong><small>Débito, crédito y prepago</small></span><span className="webpay-button-arrow" aria-hidden="true">→</span></button>{aviso && <AvisoVacacionesDialog onClose={() => setAviso(false)} onContinue={() => { marcarAvisoVisto(); goToCheckout(); }} />}</>;
 }
 
 export function CheckoutForm({ items, checkout, isIntegration = false }: { items: CartItem[]; checkout: CheckoutQuote; isIntegration?: boolean }) {
