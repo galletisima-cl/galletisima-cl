@@ -3,9 +3,10 @@
 export const AVISO_VACACIONES = {
   desde: "2026-12-30T00:00:00-03:00",
   hasta: "2027-01-18T00:00:00-03:00",
-  titulo: "Pausa de verano",
-  mensaje: "Puedes comprar normalmente. Los pedidos hechos desde el 30 de diciembre los empezamos a fabricar el lunes 18 de enero, por orden de llegada.",
-  plazo: "Desde esa fecha, la fabricación toma entre 3 y 5 días hábiles y el envío suma 1 a 2 días más.",
+  titulo: "¡¡¡ATENCIÓN!!!",
+  mensaje: "¡Hola! 💕 Nos tomamos una pequeña pausa de verano para volver con todo. Tú compra con calma: guardamos tu pedido y lo preparamos con mucho cariño.",
+  resumen: "¡¡Compra hoy y se envía el lunes 18!!",
+  detalle: "18 de enero, a todo Chile. Desde ahí, BlueExpress tarda 1 a 2 días más.",
 };
 
 export function avisoVigente(ahora = Date.now()) {
