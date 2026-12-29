@@ -335,6 +335,10 @@ function FeaturedCategoryBanner({ banner, category, products }: { banner: Catego
   );
 }
 
+// Secciones navideñas de la portada: "Tus cortadores favoritos" (cuando la temporada
+// elegida es Navidad) y "Especial de Navidad". Cambiar a true para volver a mostrarlas.
+const MOSTRAR_SECCIONES_NAVIDAD: boolean = false;
+
 export default function Home() {
   const [cart, setCart] = useState(0);
   const [cartOpen, setCartOpen] = useState(false);
@@ -675,7 +679,7 @@ export default function Home() {
         </div>
       </section>
 
-      {seasonalCategory && seasonalProducts.length > 0 && (
+      {seasonalCategory && seasonalProducts.length > 0 && (MOSTRAR_SECCIONES_NAVIDAD || !/navidad/i.test(seasonalCategory.name)) && (
         <section className="category-carousel-section seasonal-section" aria-labelledby="seasonal-title">
           <div className="shell category-carousel-heading">
             <div>
@@ -695,7 +699,7 @@ export default function Home() {
         </section>
       )}
 
-      {gingerProducts.length > 0 && (
+      {MOSTRAR_SECCIONES_NAVIDAD && gingerProducts.length > 0 && (
         <section className="category-carousel-section ginger-section" aria-labelledby="ginger-title">
           <div className="shell category-carousel-heading">
             <div>

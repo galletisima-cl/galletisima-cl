@@ -9,6 +9,7 @@ import "./admin/orders.css";
 import "./admin/discounts.css";
 import "./admin/emails.css";
 import PublicFooter from "../components/PublicFooter";
+import AvisoVacaciones from "../components/AvisoVacaciones";
 import MetaPixel from "../components/MetaPixel";
 import GoogleAnalytics from "../components/GoogleAnalytics";
 import { ScrollReveal } from "../components/Reveal";
@@ -57,5 +58,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     "--initial-hero-desktop": heroImages.desktop ? `url(${heroImages.desktop})` : "none",
     "--initial-hero-mobile": heroImages.mobile ? `url(${heroImages.mobile})` : "none",
   } as React.CSSProperties;
-  return <html lang="es"><body className={`${nunito.variable} ${fredoka.variable}`} style={initialHeroStyles}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationStructuredData()) }} /><ScrollReveal />{children}<PublicFooter /><Suspense fallback={null}><MetaPixel /></Suspense><Suspense fallback={null}><GoogleAnalytics /></Suspense></body></html>;
+  return <html lang="es"><body className={`${nunito.variable} ${fredoka.variable}`} style={initialHeroStyles}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationStructuredData()) }} /><ScrollReveal />{children}<PublicFooter /><AvisoVacaciones /><Suspense fallback={null}><MetaPixel /></Suspense><Suspense fallback={null}><GoogleAnalytics /></Suspense></body></html>;
 }
